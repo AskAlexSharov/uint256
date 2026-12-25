@@ -716,8 +716,7 @@ func (z *Int) MulMod(x, y, m *Int) *Int {
 		if m[0]&m[1]&m[2]&m[3] == math.MaxUint64 {
 			return z.foldAllOnes(&p)
 		}
-		mu := Reciprocal(m)
-		return z.reduce4(&p, m, &mu)
+		return udivrem512(z, &p, m)
 	}
 
 	var (
